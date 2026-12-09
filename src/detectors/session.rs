@@ -42,7 +42,7 @@ pub(crate) fn analyze(
         cookies,
         calls,
         runtime_state,
-        chrono::Utc::now().timestamp(),
+        jiff::Timestamp::now().as_second(),
     )
 }
 

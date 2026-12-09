@@ -5,7 +5,6 @@ use std::fs;
 use std::path::Path;
 
 use anyhow::Result;
-use chrono::Utc;
 
 use crate::reporting::{ScanOutcome, ScanStatus};
 
@@ -17,7 +16,10 @@ pub(crate) fn write(
 ) -> Result<()> {
     let mut lines = Vec::new();
     lines.push("# Corrode Batch Scan Summary\n".to_owned());
-    lines.push(format!("**Scan Date**: {}", Utc::now().to_rfc3339()));
+    lines.push(format!(
+        "**Scan Date**: {}",
+        jiff::Timestamp::now().display_with_offset(jiff::tz::Offset::UTC)
+    ));
     lines.push(format!("**Targets Scanned**: {}", outcomes.len()));
 
     let succeeded = outcomes
