@@ -54,9 +54,6 @@ jobs:
             target: x86_64-unknown-linux-gnu
             binary: corrode-scanner
           - os: macos-latest
-            target: x86_64-apple-darwin
-            binary: corrode-scanner
-          - os: macos-latest
             target: aarch64-apple-darwin
             binary: corrode-scanner
     steps:
