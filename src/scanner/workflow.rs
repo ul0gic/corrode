@@ -2,7 +2,6 @@
 // Holds: Each target is scanned in order with the same browser instance.
 
 use anyhow::{Context, Result};
-use chrono::Utc;
 use colored::Colorize;
 use futures::StreamExt;
 use std::fs;
@@ -514,7 +513,9 @@ async fn scan_url(
 
     let mut result = ScanResult {
         url: url.clone(),
-        timestamp: Utc::now().to_rfc3339(),
+        timestamp: jiff::Timestamp::now()
+            .display_with_offset(jiff::tz::Offset::UTC)
+            .to_string(),
         secrets,
         network: NetworkAnalysis {
             total_requests: all_calls.len(),
